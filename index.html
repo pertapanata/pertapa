@@ -24,10 +24,12 @@
       font-family: 'Figtree', Arial, sans-serif;
       color: var(--teks);
       background-color: var(--daun);
-      /* coretan sapi, ayam, padi, wortel */
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%20viewBox%3D%270%200%20180%20180%27%3E%0A%3Cg%20fill%3D%27none%27%20stroke%3D%27rgb%2831%2C90%2C52%29%27%20stroke-opacity%3D%27.17%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%0A%3Cpath%20d%3D%27M22%2030q-9-6-13%200%204%209%2013%205%27%2F%3E%3Cpath%20d%3D%27M58%2030q9-6%2013%200-4%209-13%205%27%2F%3E%0A%3Crect%20x%3D%2722%27%20y%3D%2722%27%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%2715%27%2F%3E%3Crect%20x%3D%2727%27%20y%3D%2742%27%20width%3D%2726%27%20height%3D%2716%27%20rx%3D%278%27%2F%3E%0A%3Ccircle%20cx%3D%2735%27%20cy%3D%2750%27%20r%3D%271.2%27%2F%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2750%27%20r%3D%271.2%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2735%27%20r%3D%271.2%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%2735%27%20r%3D%271.2%27%2F%3E%0A%3Ccircle%20cx%3D%27130%27%20cy%3D%2746%27%20r%3D%2716%27%2F%3E%3Cpath%20d%3D%27M123%2031q2-9%206-2%202-9%207-1%27%2F%3E%3Cpath%20d%3D%27M146%2044l9%203-9%203%27%2F%3E%3Ccircle%20cx%3D%27126%27%20cy%3D%2742%27%20r%3D%271.2%27%2F%3E%0A%3Cpath%20d%3D%27M40%20165V112%27%2F%3E%3Cpath%20d%3D%27M40%20128q-11-4-13-13%2011%200%2013%2013M40%20128q11-4%2013-13-11%200-13%2013M40%20144q-11-4-13-13%2011%200%2013%2013M40%20144q11-4%2013-13-11%200-13%2013%27%2F%3E%3Cpath%20d%3D%27M40%20112q-5-9%200-16%205%207%200%2016%27%2F%3E%0A%3Cpath%20d%3D%27M120%20118h26l-13%2042z%27%2F%3E%3Cpath%20d%3D%27M133%20118q-7-13-2-17M133%20118q0-14%204-17M133%20118q7-11%2013-10%27%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
-      background-size: 180px 180px;
     }
+    body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1;
+  background: url("latar.jpg") center bottom / cover no-repeat;
+}
     header {
       position: relative;
       overflow: hidden;
@@ -53,7 +55,7 @@
     }
     h1 .petani { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .1em; }
     header p { position: relative; margin: 8px 0 0; font-size: 17px; opacity: .85; }
-    main { position: relative; z-index: 1; max-width: 520px; margin: -32px auto 0; padding: 0 16px 230px; }
+    main { position: relative; z-index: 1; max-width: 520px; margin: -32px auto 0; padding: 0 16px 80px; }
     .daftar { display: grid; gap: 12px; }
     .item {
       display: flex; align-items: center; gap: 16px;
@@ -219,10 +221,11 @@
       z-index: 0; pointer-events: none;
     }
     footer {
-      position: fixed; z-index: 2; left: 0; right: 0; bottom: 6px;
-      text-align: center; font-size: 13px; font-weight: 600; color: #fff;
-      text-shadow: 0 1px 2px rgba(18,58,33,.6);
-    }
+  position: fixed; z-index: 2; left: 0; right: 0; bottom: 0;
+  text-align: center; font-size: 13px; font-weight: 600; color: #fff;
+  background: rgba(18,58,33,.7);
+  padding: 6px 0;
+}
   </style>
 </head>
 <body>
@@ -305,65 +308,6 @@
     
     <div class="daftar" id="daftar"></div>
   </main>
-
-  <svg class="ladang" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <g id="jagung">
-        <path d="M0 0V-80" stroke="#3f8a3a" stroke-width="5" stroke-linecap="round"/>
-        <path d="M0 -14Q-22 -34 -42 -20Q-20 -18 0 -6z" fill="#5fb34a"/>
-        <path d="M0 -34Q22 -54 40 -42Q20 -38 0 -26z" fill="#6dbb4a"/>
-        <path d="M0 -52Q-20 -70 -36 -60Q-18 -56 0 -44z" fill="#5fb34a"/>
-        <path d="M0 -66Q18 -84 34 -76Q16 -72 0 -58z" fill="#6dbb4a"/>
-        <g transform="translate(3 -30) rotate(18)">
-          <ellipse cx="0" cy="-12" rx="5.5" ry="12" fill="#f4c542"/>
-          <path d="M-6 0Q-7 -8 -2 -10L0 -8L2 -10Q7 -8 6 0z" fill="#79bf55"/>
-        </g>
-        <path d="M0 -80q-4 -14 -8 -20M0 -80v-22M0 -80q4 -14 8 -20" fill="none" stroke="#c9a64b" stroke-width="2" stroke-linecap="round"/>
-      </g>
-    </defs>
-    <path d="M0 150Q300 90 600 140T1200 120V220H0Z" fill="#b9dba8"/>
-    <path d="M0 190Q250 140 520 180T1200 165V220H0Z" fill="#8cc56f"/>
-    <!-- lumbung & silo -->
-    <rect x="228" y="108" width="28" height="82" fill="#d9d4c7"/><ellipse cx="242" cy="108" rx="14" ry="9" fill="#bdb7a8"/>
-    <rect x="120" y="125" width="96" height="65" fill="#c0392b"/>
-    <polygon points="110,127 168,86 226,127" fill="#8e2a20"/>
-    <rect x="153" y="152" width="30" height="38" fill="#f7e9d0"/>
-    <path d="M153 152l30 38M183 152l-30 38" stroke="#c0392b" stroke-width="3"/>
-    <!-- pagar -->
-    <g stroke="#a9794a" stroke-width="5" stroke-linecap="round">
-      <path d="M330 168v28M370 166v28M410 165v28M450 164v28M490 165v28"/>
-      <path d="M322 176H498M322 188H498" stroke-width="4"/>
-    </g>
-    <!-- ayam -->
-    <g transform="translate(640 150)">
-      <ellipse cx="0" cy="22" rx="20" ry="16" fill="#fff"/>
-      <circle cx="16" cy="6" r="10" fill="#fff"/>
-      <path d="M26 6l10 4-10 4z" fill="#f2b632"/>
-      <path d="M12 -4q2-8 6-2 3-6 6 1" fill="#d94b3d"/>
-      <circle cx="19" cy="4" r="1.6" fill="#17311f"/>
-      <path d="M-18 18q-12-6-8-16 6 6 12 8z" fill="#e9e4d6"/>
-      <path d="M-4 38v10M6 38v10" stroke="#f2b632" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <!-- sapi -->
-    <g transform="translate(850 140)">
-      <rect x="0" y="12" width="82" height="38" rx="14" fill="#fff" stroke="#17311f" stroke-width="2.5"/>
-      <path d="M14 16q10-4 16 6t-10 14-16-8z" fill="#3b3b3b"/>
-      <path d="M52 30q10-8 18 2t-8 14z" fill="#3b3b3b"/>
-      <rect x="10" y="48" width="9" height="22" rx="3" fill="#fff" stroke="#17311f" stroke-width="2.5"/>
-      <rect x="62" y="48" width="9" height="22" rx="3" fill="#fff" stroke="#17311f" stroke-width="2.5"/>
-      <rect x="72" y="0" width="30" height="30" rx="12" fill="#fff" stroke="#17311f" stroke-width="2.5"/>
-      <rect x="78" y="14" width="24" height="16" rx="7" fill="#f6c6cc" stroke="#17311f" stroke-width="2"/>
-      <circle cx="84" cy="8" r="1.8" fill="#17311f"/><circle cx="96" cy="8" r="1.8" fill="#17311f"/>
-      <path d="M76 2q-8-6-12 0 2 8 12 4M98 2q8-6 12 0-2 8-12 4" fill="#fff" stroke="#17311f" stroke-width="2"/>
-    </g>
-    <!-- jagung -->
-    <use href="#jagung" transform="translate(1030 205) scale(.85)"/>
-    <use href="#jagung" transform="translate(1160 205) scale(.85)"/>
-    <use href="#jagung" transform="translate(1075 207) scale(1.1)"/>
-    <use href="#jagung" transform="translate(1125 205) scale(1)"/>
-    <use href="#jagung" transform="translate(45 206) scale(.9)"/>
-    <use href="#jagung" transform="translate(82 208) scale(.8)"/>
-  </svg>
 
   <footer>Dinas Pertanian dan Pangan Kabupaten Gunungkidul © 2026</footer>
 
