@@ -18,15 +18,35 @@
       --teks: #17311f;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: 'Figtree', Arial, sans-serif;
-      color: var(--teks);
-      background-color: var(--daun);
-    }
-    body::before {
+    html { background-color: var(--daun); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Figtree', Arial, sans-serif;
+  color: var(--teks);
+  background-color: transparent;
+  position: relative;
+  isolation: isolate;
+}
+    /* lapisan 1: gambar utama, SELALU tampil utuh */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("latar.jpg") center center / contain no-repeat;
+}
+
+/* lapisan 2: gambar yang sama di-blur, mengisi sisa ruang di tepi */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
   background: url("latar.jpg") center center / cover no-repeat;
+  filter: blur(24px) brightness(.9);
+  transform: scale(1.1); /* cegah tepi blur terlihat pucat */
 }
     header {
       position: relative;
