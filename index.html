@@ -226,6 +226,16 @@
   background: rgba(18,58,33,.7);
   padding: 6px 0;
 }
+    /* header transparan: gambar latar kelihatan penuh */
+header { background: transparent; border-bottom: 0; overflow: visible; padding: 32px 20px 56px; }
+.awan { display: none; }
+header h1, header > p { text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.lambang { filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+.peringatan { background: rgba(18,58,33,.85); }
+
+/* papan pengumuman: ikut alur di tengah, tidak lagi di pojok */
+.gantung { position: relative; top: auto; right: auto; left: auto; width: min(340px, 92%); margin: 14px auto 0; }
+.kertas p { font-size: inherit; opacity: 1; text-shadow: none; }
   </style>
 </head>
 <body>
@@ -280,10 +290,7 @@
     <span>Mohon link untuk tidak disebarkan ke luar dinas</span>
   </div>
 </div>
-  </header>
-
-  <!-- PAPAN PENGUMUMAN GANTUNG: edit teks di dalam <p>. Pindah ke kiri: ganti class="gantung" jadi class="gantung kiri". Tidak mau? Hapus seluruh blok <aside> ini. -->
-  <aside class="gantung" aria-label="Pengumuman">
+    <aside class="gantung" aria-label="Pengumuman">
     <div class="ayun" id="ayun">
       <span class="tali t1"></span><span class="tali t2"></span>
       <div class="kayu">
@@ -294,6 +301,7 @@
       </div>
     </div>
   </aside>
+  </header>
 
   <main>
     <div class="cari">
