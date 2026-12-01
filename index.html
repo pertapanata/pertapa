@@ -18,36 +18,67 @@
       --teks: #17311f;
     }
     * { box-sizing: border-box; }
-    html { background-color: var(--daun); }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: 'Figtree', Arial, sans-serif;
-  color: var(--teks);
-  background-color: transparent;
-  position: relative;
-  isolation: isolate;
-}
-    /* lapisan 1: gambar utama, SELALU tampil utuh */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: url("latar.jpg") center center / contain no-repeat;
-}
+        html { background: #4a9be8; }
 
-/* lapisan 2: gambar yang sama di-blur, mengisi sisa ruang di tepi */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background: url("latar.jpg") center center / cover no-repeat;
-  filter: blur(24px) brightness(.9);
-  transform: scale(1.1); /* cegah tepi blur terlihat pucat */
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Figtree', Arial, sans-serif;
+      color: var(--teks);
+      background-color: transparent;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* lapisan belakang: gambar di-blur, memenuhi layar */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: url("latar.jpg") center / cover no-repeat;
+      filter: blur(18px);
+      transform: scale(1.1);
+    }
+
+    /* lapisan depan: gambar utuh 16:9, tepinya memudar */
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -2;
+      left: 50%;
+      top: 50%;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      transform: translate(-50%, -50%);
+      background: url("latar.jpg") center / 100% 100% no-repeat;
+
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      mask-composite: intersect;
+    }
+
+    /* layar lebih lebar dari 16:9: penuhi layar, tanpa sambungan */
+    @media (min-aspect-ratio: 16/9) {
+      body::after {
+        inset: 0;
+        left: 0; top: 0;
+        width: auto;
+        aspect-ratio: auto;
+        transform: none;
+        background-size: cover;
+        background-position: center 65%;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    
     header {
       position: relative;
       overflow: hidden;
